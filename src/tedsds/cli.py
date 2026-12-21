@@ -75,7 +75,7 @@ def features(
     if kind not in {"train", "test"}:
         raise typer.BadParameter("kind must be 'train' or 'test'")
 
-    import pyarrow.parquet as pq
+    import pyarrow.parquet as pq  # type: ignore[import-untyped]
 
     from tedsds.db import duckdb_with_pg
     from tedsds.features import build_features
@@ -97,7 +97,7 @@ def features(
         op_modes=op_modes,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(table, out)  # type: ignore[no-untyped-call]
+    pq.write_table(table, out)
     typer.echo(f"wrote {table.num_rows} rows x {table.num_columns} cols to {out}")
 
 
@@ -340,7 +340,7 @@ def predict(
             for j, cls in enumerate(result.classes):
                 df[f"proba_{int(cls)}"] = result.proba[:, j]
         out.parent.mkdir(parents=True, exist_ok=True)
-        pq.write_table(pa.Table.from_pandas(df), out)  # type: ignore[no-untyped-call]
+        pq.write_table(pa.Table.from_pandas(df), out)
 
     typer.echo(
         f"predicted {len(result.y_pred)} rows with model {stored.name} "

@@ -12,7 +12,7 @@ from typing import Literal
 
 import duckdb
 import jinja2
-import pyarrow as pa
+import pyarrow as pa  # type: ignore[import-untyped]
 
 from tedsds.sensors import SENSORS, SETTINGS
 
@@ -80,7 +80,7 @@ def build_features(
         op_modes_source=op_modes_source,
     )
     try:
-        return con.execute(sql).fetch_arrow_table()
+        return con.sql(sql).to_arrow_table()
     finally:
         if op_modes_source is not None:
             con.unregister(op_modes_source)

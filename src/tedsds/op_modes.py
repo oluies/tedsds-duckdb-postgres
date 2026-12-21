@@ -15,7 +15,7 @@ from typing import cast
 import duckdb
 import joblib  # type: ignore[import-untyped]
 import numpy as np
-import pyarrow as pa
+import pyarrow as pa  # type: ignore[import-untyped]
 from numpy.typing import NDArray
 from sklearn.cluster import KMeans  # type: ignore[import-untyped]
 
